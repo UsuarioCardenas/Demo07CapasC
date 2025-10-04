@@ -1,0 +1,39 @@
+﻿<Window x:Class="Demo07CapasC.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Demo07CapasC"
+        mc:Ignorable="d"
+        Title="Customer Management" Height="500" Width="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Botones de acción -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+            <Button Content="Listar Customers" Click="ButtonCustomers_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Crear Customer" Click="ButtonCreate_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Editar Customer" Click="ButtonEdit_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Eliminar Customer" Click="ButtonDelete_Click" Margin="5" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Formulario para crear/editar -->
+        <StackPanel Grid.Row="1" x:Name="formPanel" Visibility="Collapsed" Background="LightGray" Margin="10" Orientation="Horizontal">
+            <TextBlock Text="Nombre:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="txtName" Width="150" Margin="5"/>
+            <TextBlock Text="Dirección:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="txtAddress" Width="200" Margin="5"/>
+            <TextBlock Text="Teléfono:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="txtPhone" Width="100" Margin="5"/>
+            <Button x:Name="btnSave" Content="Guardar" Click="ButtonSave_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Cancelar" Click="ButtonCancel_Click" Margin="5" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="dataGrid" Grid.Row="2" AutoGenerateColumns="True" Height="300" Margin="10" SelectionMode="Single"/>
+    </Grid>
+</Window>
